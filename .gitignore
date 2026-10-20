@@ -1,5 +1,6 @@
 /data/
 /models/
+results.jsonl
 .env
 kaggle.json
 __pycache__/
