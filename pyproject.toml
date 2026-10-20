@@ -11,7 +11,8 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "crewai==1.7.2",
     "gradio==5.49.1",
-    "kaggle==1.7.4.5",
+    "kaggle==1.8.4",
+    "kagglesdk==0.1.15",
     "polars==1.32.3",
     "pyarrow==21.0.0",
     "pydantic==2.11.9",
