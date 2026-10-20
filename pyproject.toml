@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=75.8,<76"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraud-investigator"
+version = "0.1.0"
+description = "Auditable fraud-investigation workflow for IEEE-CIS transactions."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "crewai==1.7.2",
+    "gradio==5.49.1",
+    "kaggle==1.7.4.5",
+    "polars==1.32.3",
+    "pyarrow==21.0.0",
+    "pydantic==2.11.7",
+    "scikit-learn==1.7.1",
+    "xgboost==3.0.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.4.1",
+    "ruff==0.12.10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

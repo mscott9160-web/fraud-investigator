@@ -1,0 +1,1 @@
+"""Fraud Investigator application package."""

@@ -1,0 +1,11 @@
+data/
+models/*.bin
+.env
+kaggle.json
+__pycache__/
+.venv/
+
+# Python tooling
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
