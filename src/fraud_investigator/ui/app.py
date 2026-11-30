@@ -280,7 +280,13 @@ def build_app() -> gr.Blocks:
                 rationale = gr.Textbox(label="Investigator rationale", lines=4, interactive=False)
                 reviewer = gr.Markdown(label="Reviewer note")
                 chart = gr.ScatterPlot(
-                    x="day", y="amount", color="kind", label="Account history (amount by day)"
+                    x="day",
+                    y="amount",
+                    color="kind",
+                    label="Account history (amount by day)",
+                    x_title="Day in dataset",
+                    y_title="Amount ($)",
+                    height=320,
                 )
                 with gr.Row():
                     stats = gr.Dataframe(label="Comparison stats", interactive=False)
