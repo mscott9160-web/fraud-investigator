@@ -18,4 +18,5 @@ def create_investigation_crew(model: str | BaseLLM) -> Crew:
         tasks=[investigation, review],
         process=Process.sequential,
         memory=False,
+        tracing=False,
     )

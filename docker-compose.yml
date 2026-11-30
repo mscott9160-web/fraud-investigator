@@ -1,0 +1,11 @@
+services:
+  ui:
+    build: .
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models:ro
+      - ./results:/app/results

@@ -10,10 +10,12 @@ def investigation_task(agent: Agent) -> Task:
     return Task(
         description=(
             "Investigate transaction {transaction_id}. "
-            "First obtain its UID and TransactionDT from the input. "
-            "Call get_account_history, compare_stats, and score_transaction "
-            "before deciding CLEAR or ESCALATE. "
-            "Use at least two specific numeric values in an at-most-80-word rationale."
+            "Its account uid is {uid} and its TransactionDT is {as_of_dt}. "
+            "Call get_account_history (with that uid and as_of_dt), compare_stats, and "
+            "score_transaction before deciding CLEAR or ESCALATE.\n\n"
+            "Decision policy:\n{policy}\n\n"
+            "Use at least two specific numeric values copied exactly from tool output in an "
+            "at-most-80-word rationale. List those values in evidence as name=value strings."
         ),
         expected_output="A structured InvestigationDecision backed by all three tool outputs.",
         agent=agent,
@@ -26,10 +28,13 @@ def review_task(agent: Agent, investigation: Task) -> Task:
     return Task(
         description=(
             "Review the investigator's decision and raw tool evidence "
-            "for transaction {transaction_id}. "
-            "Verify each numeric claim against evidence and readability. "
-            "Preserve ESCALATE decisions; "
-            "you may only change CLEAR to ESCALATE."
+            "for transaction {transaction_id}.\n\n"
+            "Raw tool output (the source of truth):\n{evidence}\n\n"
+            "Decision policy:\n{policy}\n\n"
+            "Verify that every number in the rationale appears in the raw tool output, that the "
+            "decision follows the policy, and that an analyst can read it in under 30 seconds. "
+            "Preserve ESCALATE decisions; you may only change CLEAR to ESCALATE. "
+            "Explain any change or problem in the note."
         ),
         expected_output="A structured ReviewDecision that follows the fail-safe escalation rule.",
         agent=agent,
