@@ -19,9 +19,7 @@ def test_build_transactions_parquet_joins_identity_and_adds_uid(tmp_path: Path) 
             "P_emaildomain": ["example.com", "mail.test"],
         }
     ).write_csv(transactions_path)
-    pl.DataFrame(
-        {"TransactionID": [1], "DeviceType": ["desktop"]}
-    ).write_csv(identity_path)
+    pl.DataFrame({"TransactionID": [1], "DeviceType": ["desktop"]}).write_csv(identity_path)
 
     processed = build_transactions_parquet(transactions_path, identity_path, output_path)
 
@@ -47,8 +45,7 @@ def test_download_raw_data_uses_installed_kaggle_cli(tmp_path: Path, monkeypatch
     assert len(commands) == 2
     assert all(command[0].endswith("kaggle.exe") for command in commands)
     assert all(
-        command[1:4] == ["competitions", "download", "ieee-fraud-detection"]
-        for command in commands
+        command[1:4] == ["competitions", "download", "ieee-fraud-detection"] for command in commands
     )
 
 

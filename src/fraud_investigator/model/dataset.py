@@ -10,11 +10,7 @@ TIME_COLUMN = "TransactionDT"
 def numeric_feature_columns(schema: pl.Schema) -> list[str]:
     """Return numeric, non-identifier columns suitable for the initial model."""
     excluded = IDENTIFIER_COLUMNS | {LABEL_COLUMN}
-    return [
-        name
-        for name, dtype in schema.items()
-        if name not in excluded and dtype.is_numeric()
-    ]
+    return [name for name, dtype in schema.items() if name not in excluded and dtype.is_numeric()]
 
 
 def split_by_time(

@@ -224,8 +224,13 @@ def main() -> None:
         settings = load_settings()
         if settings is None:
             raise SystemExit("Set LLM_MODEL and LLM_API_KEY in .env before running --mode crew.")
-        llm = build_llm(settings)
-        run_batch(ids, output, lambda tid: investigate_with_crew(tid, llm=llm, settings=settings))
+        # A fresh LLM per case: CrewAI keeps a running token total on each LLM object,
+        # so sharing one across the batch would make every case report cumulative usage.
+        run_batch(
+            ids,
+            output,
+            lambda tid: investigate_with_crew(tid, llm=build_llm(settings), settings=settings),
+        )
     print(f"Wrote {args.mode} results to {output}")
 
 

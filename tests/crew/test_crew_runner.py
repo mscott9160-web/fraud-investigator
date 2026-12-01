@@ -72,3 +72,26 @@ def test_run_batch_logs_errors_without_stopping(tmp_path) -> None:
     records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
     assert [record["transaction_id"] for record in records] == [1, 2, 3]
     assert "error" in records[1]
+
+
+def test_main_builds_a_fresh_llm_per_case(tmp_path, monkeypatch) -> None:
+    from fraud_investigator.crew import runner
+
+    built: list[object] = []
+    seen: list[object] = []
+    monkeypatch.setattr(runner, "load_settings", lambda: object())
+    monkeypatch.setattr(runner, "build_llm", lambda _: built.append(object()) or built[-1])
+    monkeypatch.setattr(
+        runner,
+        "investigate_with_crew",
+        lambda tid, llm, settings: seen.append(llm) or {"transaction_id": tid, "decision": "CLEAR"},
+    )
+    monkeypatch.setattr(
+        "sys.argv",
+        ["runner", "--mode", "crew", "--ids", "1", "2", "--output", str(tmp_path / "c.jsonl")],
+    )
+
+    runner.main()
+
+    assert len(seen) == 2
+    assert seen[0] is not seen[1]

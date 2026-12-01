@@ -5,9 +5,7 @@ from fraud_investigator.model.dataset import numeric_feature_columns, split_by_t
 
 
 def test_split_by_time_keeps_the_latest_rows_in_holdout() -> None:
-    frame = pl.DataFrame(
-        {"TransactionDT": [10, 20, 30, 40, 50], "TransactionAmt": [1, 2, 3, 4, 5]}
-    )
+    frame = pl.DataFrame({"TransactionDT": [10, 20, 30, 40, 50], "TransactionAmt": [1, 2, 3, 4, 5]})
 
     train, holdout = split_by_time(frame, holdout_fraction=0.4)
 
