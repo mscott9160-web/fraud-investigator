@@ -371,7 +371,12 @@ def build_app() -> gr.Blocks:
         with gr.Row():
             with gr.Column(scale=2):
                 gr.Markdown("### Case queue")
-                queue = gr.Dataframe(value=queue_frame(), interactive=False, wrap=True)
+                queue = gr.Dataframe(
+                    value=queue_frame(),
+                    interactive=False,
+                    column_widths=["24%", "18%", "22%", "18%", "18%"],
+                    max_height=420,
+                )
                 with gr.Row():
                     case_id = gr.Number(label="Case number", precision=0)
                     use_crew = gr.Checkbox(
